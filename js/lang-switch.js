@@ -191,7 +191,7 @@
       'history-2019': 'First self-developed product<br/>Received China registration',
       'history-2021': 'Full TDM product line<br/>Received CE certification',
       'history-2023': 'Received FDA approval for G16',
-      'history-2025': 'Received NMPA certification<br/>for Laituo static refrigeration box',
+      'history-2025': 'Received NMPA certification<br/>for LifeTour static refrigeration box',
 
       // 首页 - 产品中心
       'section-products-title': 'Products',
