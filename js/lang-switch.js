@@ -113,8 +113,6 @@
       // Footer
       'footer-follow-us': '关注我们',
       'footer-contact-us': '联系我们',
-      'footer-copyright': '上海健耕医药科技股份有限公司',
-      'footer-icp': '沪 ICP 备 <span class="num">12033151</span> 号',
 
       // 地点
       'location-shanghai': '上海',
@@ -232,8 +230,6 @@
       // Footer
       'footer-follow-us': 'Follow Us',
       'footer-contact-us': 'Contact Us',
-      'footer-copyright': 'Shanghai Transnovo Pharmaceutical Technology Co., Ltd.',
-      'footer-icp': 'ICP: <span class="num">12033151</span>',
 
       // 地点
       'location-shanghai': 'Shanghai',
