@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News - tranSnovo</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-512.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta name="description" content="Transnovo news: company milestones and industry updates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/common.css" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* 主色调 - 深度奶油色（更浓郁护眼）」 */
+      --primary-50: #fdfdfc;
+      --primary-100: #f7f5f0;
+      --primary-200: #efede6;
+      --primary-300: #e6e2d9;
+      --primary-400: #d6d0c4;
+      --primary-500: #c4bdae;
+      --primary-600: #b5ac9d;
+      --primary-700: #a39a8b;
+
+      /* 强调色 - 深度温暖金棕（更低饱和度）」 */
+      --accent-400: #b89654;
+      --accent-500: #a48546;
+      --accent-600: #92743a;
+
+      /* 中性色 - 深度温暖灰」 */
+      --slate-50: #f8f7f5;
+      --slate-100: #f0efeb;
+      --slate-200: #e0ded8;
+      --slate-300: #c8c5be;
+      --slate-400: #a5a29a;
+      --slate-500: #827f78;
+      --slate-600: #63605a;
+      --slate-700: #45433f;
+      --slate-800: #2a2926;
+      --slate-900: #161513;
+
+      /* 语义色 - 更柔和护眼」 */
+      --bg-primary: #fdfdfc;
+      --bg-secondary: var(--slate-50);
+      --bg-tertiary: var(--slate-100);
+      --bg-light: #f7f5f0;
+      --bg-dark: #2a2926;
+      --border: var(--slate-200);
+      --text-primary: #1a1a1a;
+      --text-secondary: #3a3732;
+      --text-tertiary: #6a6660;
+      --text-light: #ffffff;
+
+      /* 效果色 - 深度温暖质感」 */
+      --warm-stone: #c4bdae;
+      --warm-sand: #d6d0c4;
+      --shadow-sm: 0 1px 3px rgba(61, 61, 61, 0.05);
+      --shadow-md: 0 4px 12px rgba(61, 61, 61, 0.08);
+      --shadow-lg: 0 8px 30px rgba(61, 61, 61, 0.10);
+      --shadow-xl: 0 20px 60px rgba(61, 61, 61, 0.12);
+      --glow-soft: 0 0 40px rgba(196, 189, 174, 0.35);
+      --glow-warm: 0 0 40px rgba(184, 150, 84, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Plus Jakarta Sans', serif;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 精致滚动条 - 柔和质感 */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--slate-100); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--primary-400), var(--primary-600));
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--primary-500), var(--primary-700));
+    }
+
+    /* 关键帧动画 */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.35s; }
+
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 99999;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(15, 63, 181, 0.04);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #nav.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom-color: rgba(15, 63, 181, 0.08);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 30px rgba(15, 63, 181, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 56px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-logo:hover img {
+      transform: scale(1.02);
+      filter: drop-shadow(0 4px 12px rgba(26, 89, 224, 0.2));
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-links > li {
+      position: relative;
+    }
+
+    .nav-links > li > a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 10px;
+      position: relative;
+    }
+
+    /* 下划线指示器 */
+    .nav-links > li > a::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-500), var(--accent-500));
+      transform: translateX(-50%);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 2px;
+    }
+
+    .nav-links > li > a:hover,
+    .nav-links > li > a.active {
+      color: var(--primary-600);
+      background: var(--primary-50);
+    }
+
+    .nav-links > li > a:hover::after,
+    .nav-links > li > a.active::after {
+      width: 20px;
+    }
+
+    /* Active state - 高亮背景 + 光晕 */
+    .nav-links > li > a.active {
+      background: linear-gradient(135deg, var(--primary-100), var(--primary-50));
+      box-shadow: inset 0 0 0 1px rgba(26, 89, 224, 0.1), 0 2px 8px rgba(26, 89, 224, 0.08);
+    }
+
+    .nav-links > li > a.active::after {
+      width: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-500), var(--primary-500));
+    }
+
+    .nav-btn {
+      padding: 12px 26px;
+      background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+      color: #fff;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 15px rgba(26, 89, 224, 0.3), 0 1px 3px rgba(26, 89, 224, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-500), var(--accent-400));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      border-radius: 100px;
+    }
+
+    .nav-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(26, 89, 224, 0.4), 0 2px 6px rgba(26, 89, 224, 0.25);
+    }
+
+    .nav-btn:hover::before {
+      opacity: 1;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: all 0.3s;
+    }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 84px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: 999;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-mobile.open {
+      display: block;
+    }
+
+    .nav-mobile a, .nav-mobile a:visited, .nav-mobile a:link {
+      display: block;
+      padding: 16px;
+      color: #1a1a1a !important;
+      text-decoration: none !important;
+      font-size: 16px;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .nav-mobile a:hover {
+      color: var(--primary-600);
+      background: var(--primary-50);
+      padding-left: 24px;
+    }
+
+    /* ===== DROPDOWN MENUS ===== */
+    /* 一级下拉菜单 */
+    .nav-links .sub-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      min-width: 240px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      list-style: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 20px 60px rgba(15, 63, 181, 0.12), 0 0 0 1px rgba(15, 63, 181, 0.04);
+      z-index: 1001;
+    }
+
+    .nav-links > li:hover > .sub-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 下拉菜单箭头 */
+    .nav-links > li > a.has-submenu::after {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-left: 4px;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid currentColor;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links > li > a.has-submenu:hover::after {
+      transform: rotate(180deg);
+    }
+
+    .nav-links .sub-menu > li {
+      list-style: none;
+      position: relative;
+    }
+
+    .nav-links .sub-menu > li > a {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links .sub-menu > li > a:hover {
+      color: var(--primary-600);
+      background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+      transform: translateX(4px);
+    }
+
+    /* 二级下拉菜单 */
+    .nav-links .sub-menu li .sub-menu-2 {
+      position: absolute;
+      left: 100%;
+      top: -10px;
+      margin-left: 8px;
+      min-width: 220px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      list-style: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(8px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 20px 60px rgba(15, 63, 181, 0.12), 0 0 0 1px rgba(15, 63, 181, 0.04);
+      white-space: nowrap;
+    }
+
+    .nav-links .sub-menu li:hover > .sub-menu-2 {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .nav-links .sub-menu li > a.has-submenu::after {
+      content: '›';
+      font-size: 18px;
+      line-height: 1;
+      color: var(--slate-400);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links .sub-menu li > a.has-submenu:hover::after {
+      transform: translateX(4px);
+      color: var(--primary-500);
+    }
+
+    .nav-links .sub-menu-2 li > a {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links .sub-menu-2 li > a:hover {
+      color: var(--primary-600);
+      background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+      transform: translateX(4px);
+    }
+
+    /* 三级下拉菜单 */
+    .nav-links .sub-menu-2 li .sub-menu-3 {
+      position: absolute;
+      left: 100%;
+      top: -10px;
+      margin-left: 8px;
+      min-width: 300px;
+      max-width: 360px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      list-style: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(8px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 20px 60px rgba(15, 63, 181, 0.12), 0 0 0 1px rgba(15, 63, 181, 0.04);
+      max-height: min(500px, 85vh);
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* 三级菜单滚动条样式 */
+    .nav-links .sub-menu-2 li .sub-menu-3::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .nav-links .sub-menu-2 li .sub-menu-3::-webkit-scrollbar-track {
+      background: var(--slate-100);
+      border-radius: 3px;
+    }
+
+    .nav-links .sub-menu-2 li .sub-menu-3::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--primary-300), var(--primary-500));
+      border-radius: 3px;
+    }
+
+    .nav-links .sub-menu-2 li:hover > .sub-menu-3 {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .nav-links .sub-menu-2 li > a.has-submenu::after {
+      content: '›';
+      font-size: 18px;
+      line-height: 1;
+      color: var(--slate-400);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links .sub-menu-2 li > a.has-submenu:hover::after {
+      transform: translateX(4px);
+      color: var(--primary-500);
+    }
+
+    .nav-links .sub-menu-3 li > a {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links .sub-menu-3 li > a:hover {
+      color: var(--primary-600);
+      background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+      transform: translateX(4px);
+    }
+
+    /* 产品分组样式 */
+    .sub-menu-3 .product-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      padding: 8px 16px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .sub-menu-3 .product-item {
+      padding: 10px 16px 10px 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      display: block;
+      list-style: none;
+    }
+
+    .sub-menu-3 .product-item:hover {
+      color: var(--primary-600);
+      background: var(--primary-50);
+    }
+
+    /* Page Header */
+    .page-header {
+      margin-top: 84px;
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--primary-50) 0%, var(--slate-100) 100%);
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 16px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* About Section */
+    #about {
+      padding: 120px 24px;
+      background: var(--bg-primary);
+    }
+
+    .about-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .section-label {
+      display: inline-block;
+      padding: 8px 20px;
+      background: var(--primary-50);
+      border: 1px solid var(--primary-500);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary-600);
+      margin-bottom: 20px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .about-text p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .about-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 24px;
+      background: var(--slate-50);
+      border-radius: 16px;
+      transition: all 0.3s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(26, 89, 224, 0.15);
+    }
+
+    .stat-box .num {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--primary-600);
+      line-height: 1;
+    }
+
+    .stat-box .label {
+      font-size: 14px;
+      color: var(--text-tertiary);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* Values Section */
+    #values {
+      padding: 120px 24px;
+      background: var(--bg-secondary);
+    }
+
+    .values-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .values-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .value-card {
+      text-align: center;
+      padding: 48px 32px;
+      background: #fff;
+      border-radius: 24px;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid var(--border);
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      border-color: var(--primary-400);
+    }
+
+    .value-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-50);
+      border-radius: 20px;
+      transition: all 0.3s;
+    }
+
+    .value-card:hover .value-icon {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+    }
+
+    .value-icon svg {
+      width: 48px;
+      height: 48px;
+      color: var(--primary-600);
+      transition: color 0.3s;
+    }
+
+    .value-card:hover .value-icon svg {
+      color: #fff;
+    }
+
+    .value-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    /* Partners Section */
+    #partners {
+      padding: 80px 24px;
+      background: var(--bg-primary);
+    }
+
+    .partners-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .partners-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .partner-logo {
+      opacity: 0.6;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .partner-logo:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .partner-logo img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Footer */
+    #footer {
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border);
+      padding: 80px 24px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.5fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .logo {
+      height: 48px;
+      margin-bottom: 24px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--text-tertiary);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    /* 正式数字样式 - 专业财务报表风格 */
+    .footer-brand p .num {
+      font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: 'tnum' 1, 'lnum' 1;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-section h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .footer-qrcodes {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-qr {
+      text-align: center;
+    }
+
+    .footer-qr img {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .footer-qr span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 8px;
+    }
+
+    .footer-contact li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      list-style: none;
+    }
+
+    .footer-contact svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary-500);
+      flex-shrink: 0;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 40px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .footer-copyright {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-icp {
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-icp a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-icp a:hover {
+      color: var(--primary-500);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .nav-inner { padding: 0 32px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .partners-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .footer-qrcodes { justify-content: center; }
+    }
+
+    @media (max-width: 992px) {
+      .nav-inner { padding: 0 24px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-btn { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-inner { height: 72px; padding: 0 20px; }
+      .page-header { padding: 60px 20px; margin-top: 72px; }
+      .page-header h1 { font-size: clamp(32px, 8vw, 48px); }
+      #about, #values { padding: 80px 20px; }
+      .about-stats { grid-template-columns: repeat(2, 1fr); }
+      .partners-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-qrcodes { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-inner { padding: 0 16px; }
+      .page-header { padding: 40px 16px; }
+      #about, #values { padding: 60px 16px; }
+      .about-stats { grid-template-columns: 1fr; }
+      .partners-grid { grid-template-columns: 1fr; }
+      .stat-box { padding: 16px; }
+      .stat-box .num { font-size: 32px; }
+    }
+  
+    /* 联系电话数字正式样式 */
+    .footer-contact .num {
+      font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: 'tnum' 1, 'lnum' 1;
+      letter-spacing: 0.02em;
+    }
+
+    /* 页脚底部数字正式样式 */
+    .footer-bottom .num {
+      font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: 'tnum' 1, 'lnum' 1;
+      letter-spacing: 0.02em;
+    }
+
+
+    /* News */
+    #news { padding: 100px 24px 40px; background: var(--bg-primary); }
+    .news-inner { max-width: 1200px; margin: 0 auto; }
+    .news-article {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .news-meta { position: sticky; top: 124px; border-top: 2px solid var(--slate-800); padding-top: 24px; }
+    .news-date-day {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px; line-height: 1; color: var(--slate-800);
+      font-variant-numeric: lining-nums;
+    }
+    .news-date-ym {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; letter-spacing: 0.12em; color: var(--accent-500);
+      margin-top: 8px; font-variant-numeric: lining-nums;
+    }
+    .news-meta dl { margin-top: 32px; font-size: 14px; }
+    .news-meta dt { color: var(--text-tertiary); letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; }
+    .news-meta dd { color: var(--text-secondary); margin: 4px 0 18px; line-height: 1.6; }
+    .news-tag {
+      display: inline-block; padding: 4px 12px; margin: 0 6px 6px 0;
+      border: 1px solid var(--primary-500); border-radius: 100px;
+      font-size: 12px; color: var(--primary-700); background: var(--primary-50);
+    }
+    .news-body h2 {
+      font-family: 'Playfair Display', 'Noto Serif SC', serif;
+      font-size: clamp(28px, 3.2vw, 40px); line-height: 1.3; font-weight: 700;
+      color: var(--text-primary); margin-bottom: 32px;
+    }
+    .news-hero { border-radius: 4px; overflow: hidden; margin-bottom: 40px; box-shadow: var(--shadow-lg); }
+    .news-hero img { display: block; width: 100%; height: auto; }
+    .news-lead {
+      font-size: 20px; line-height: 1.9; color: var(--text-primary);
+      padding-left: 24px; border-left: 3px solid var(--accent-400); margin-bottom: 40px;
+    }
+    .news-figures {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin: 0 0 40px;
+    }
+    .news-figure { padding: 28px 20px; }
+    .news-figure + .news-figure { border-left: 1px solid var(--border); }
+    .news-figure .num {
+      font-family: 'Playfair Display', serif; font-size: 34px; color: var(--slate-800);
+      line-height: 1.1; font-variant-numeric: lining-nums;
+    }
+    .news-figure .label { font-size: 14px; color: var(--text-tertiary); margin-top: 8px; line-height: 1.5; }
+    .news-body p { font-size: 17px; line-height: 2; color: var(--text-secondary); margin-bottom: 24px; }
+    .news-body .num { font-family: 'Playfair Display', 'Noto Serif SC', serif; font-variant-numeric: lining-nums; }
+    .news-source {
+      margin-top: 48px; padding: 24px 28px; background: var(--bg-secondary);
+      border-radius: 4px; font-size: 14px; color: var(--text-tertiary); line-height: 1.8;
+    }
+    .news-source a { color: var(--accent-600); text-decoration: none; border-bottom: 1px solid currentColor; }
+    .news-source a:hover { color: var(--slate-800); }
+
+    @media (max-width: 992px) {
+      .news-article { grid-template-columns: 1fr; gap: 32px; }
+      .news-meta { position: static; display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: flex-end; }
+      .news-meta dl { margin-top: 0; display: grid; grid-auto-flow: column; grid-template-rows: auto auto; gap: 4px 40px; }
+      .news-meta dd { margin: 0; }
+    }
+    @media (max-width: 768px) {
+      #news { padding: 60px 20px 20px; }
+      .news-date-day { font-size: 52px; }
+      .news-lead { font-size: 18px; }
+      .news-figures { grid-template-columns: 1fr; }
+      .news-figure + .news-figure { border-left: none; border-top: 1px solid var(--border); }
+    }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index-en.html" class="nav-logo">
+      <img src="images/logo.png" alt="tranSnovo 健耕医药" />
+    </a>
+
+        <ul class="nav-links">
+      <li><a href="index-en.html" data-i18n="nav-home">首页</a></li>
+      <li>
+        <a href="products-en.html" class="has-submenu" data-i18n="nav-products">产品中心</a>
+        <ul class="sub-menu">
+          <li><a href="solutions-en.html" data-i18n="nav-solutions">解决方案</a></li>
+          <li>
+            <a href="products-en.html#devices" class="has-submenu" data-i18n="nav-products-all">产品</a>
+            <ul class="sub-menu-2">
+              <li>
+                <a href="products-en.html#devices" class="has-submenu" data-i18n="nav-devices">器械</a>
+                <ul class="sub-menu-3">
+                  <li class="product-group">
+                    <div class="product-group-title" data-i18n="product-mechanical-perfusion">机械灌注</div>
+                    <a href="machine-perfusion-en.html" class="product-item">LifePort® Kidney Transporter</a>
+                    <a href="liver-perfusion-en.html" class="product-item">LifePort® Liver Transporter</a>
+                    <a href="kps-1-en.html" class="product-item">KPS-1®:Kidney Perfusion Solution</a>
+                  </li>
+                  <li class="product-group">
+                    <div class="product-group-title" data-i18n="product-static-cold">静态冷藏</div>                    <a href="static-cold-storage-en.html" class="product-item">LifeTour® Refrigerated Transport Box</a>
+                    <a href="organ-preservation-en.html" class="product-item">SPS-1®:Static Preservation Solution</a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <a href="products-en.html#drugs" class="has-submenu" data-i18n="nav-drugs">药品</a>
+                <ul class="sub-menu-3">
+                  <li class="product-group">
+                    <div class="product-group-title" data-i18n="product-immunosuppressant">免疫抑制剂</div>
+                    <a href="immunosuppressant-en.html" class="product-item">Tacrolimus Capsules</a>
+                    <a href="immunosuppressant-en.html" class="product-item">麦考酚钠肠溶片</a>
+                  </li>
+                  <li class="product-group">
+                    <div class="product-group-title" data-i18n="product-anti-infective">抗感染药</div>
+                    <a href="immunosuppressant-en.html" class="product-item">盐酸缬更昔洛韦片</a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <a href="products-en.html#ivd" class="has-submenu" data-i18n="nav-ivd">体外诊断</a>
+                <ul class="sub-menu-3">
+                  <li class="product-group">
+                    <div class="product-group-title" data-i18n="product-tdm">治疗药物监测（TDM）</div>
+                    <a href="tdm-en.html" class="product-item">Tacrolimus Assay Kit</a>
+                    <a href="tdm-en.html" class="product-item">环孢霉素测定试剂盒</a>
+                    <a href="tdm-en.html" class="product-item">雷帕霉素测定试剂盒</a>
+                    <a href="tdm-en.html" class="product-item">霉酚酸测定试剂盒</a>
+                    <a href="tdm-en.html" class="product-item">全自动生化分析仪</a>
+                  </li>
+                  <li class="product-group">
+                    <div class="product-group-title" data-i18n="product-hla">人类白细胞抗原和抗体检测</div>
+                    <a href="hla-dna-en.html" class="product-item">人类白细胞抗原-DNA 分型试剂盒</a>
+                    <a href="hla-antibody-en.html" class="product-item">HLA 特异性抗体检测试剂盒</a>
+                    <a href="hla-class1-en.html" class="product-item">HLA I 类单抗原特异性抗体检测试剂</a>
+                    <a href="hla-class2-en.html" class="product-item">HLA II 类单抗原特异性抗体检测试剂</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="innovation-en.html" data-i18n="nav-innovation">研发创新</a></li>
+      <li>
+        <a href="#" class="has-submenu" data-i18n="nav-user-service">用户服务</a>
+        <ul class="sub-menu">
+          <li><a href="operation-videos-en.html" data-i18n="nav-operation-videos">操作视频</a></li>
+          <li><a href="training-videos-en.html" data-i18n="nav-training-videos">培训视频</a></li>
+          <li><a href="investment-en.html" data-i18n="nav-investment">招商服务</a></li>
+        </ul>
+      </li>
+      <li><a href="patients-en.html" data-i18n="nav-patients">关爱患者</a></li>
+      <li><a href="news-en.html" class="active" data-i18n="nav-news">新闻动态</a></li>
+      <li><a href="talent-en.html" data-i18n="nav-talent">人才中心</a></li>
+    </ul><a href="contact-en.html" class="nav-btn" data-i18n="nav-contact">联系我们</a>
+
+    <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="mobileMenu">
+    <a href="index-en.html" onclick="closeMenu()" data-i18n="nav-home">首页</a>
+    <a href="products-en.html" onclick="closeMenu()" data-i18n="nav-products">产品中心</a>
+    <a href="innovation-en.html" onclick="closeMenu()" data-i18n="nav-innovation">研发创新</a>
+      <li>
+        <a href="innovation-en.html" data-i18n="nav-innovation">研发创新</a>
+      </li>
+    <a href="#" onclick="closeMenu()" data-i18n="nav-user-service">用户服务</a>
+    <a href="patients-en.html" onclick="closeMenu()" data-i18n="nav-patients">关爱患者</a>
+    <a href="news-en.html" onclick="closeMenu()" data-i18n="nav-news">新闻动态</a>
+    <a href="talent-en.html" onclick="closeMenu()" data-i18n="nav-talent">人才中心</a>
+    <a href="contact-en.html" onclick="closeMenu()" data-i18n="nav-contact">联系我们</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <h1>News</h1>
+  <p>Milestones along the way of Transnovo</p>
+</section>
+
+<section id="news">
+  <div class="news-inner">
+    <article class="news-article" id="lsi-acquisition">
+      <aside class="news-meta animate-on-scroll">
+        <div>
+          <div class="news-date-day">12</div>
+          <div class="news-date-ym">DEC · 2016</div>
+        </div>
+        <dl>
+          <dt>Source</dt>
+          <dd>King &amp; Wood Mallesons<br/>KWM Research (WeChat)</dd>
+          <dt>Tags</dt>
+          <dd><span class="news-tag">Cross-border M&amp;A</span><span class="news-tag">Lifeline Scientific</span></dd>
+        </dl>
+      </aside>
+
+      <div class="news-body animate-on-scroll delay-1">
+        <h2>KWM Advises Transnovo on Its Acquisition of UK-Listed US Company Lifeline Scientific</h2>
+        <div class="news-hero"><img src="images/news-lsi-acquisition.jpg" alt="Cross-border M&amp;A" /></div>
+
+        <p class="news-lead">King &amp; Wood Mallesons' (KWM) cross-border team has advised Shanghai Transnovo Pharmaceutical Technology Co., Ltd. (Transnovo) on its successful acquisition of Lifeline Scientific, Inc. (LSI), a company incorporated in the State of Delaware, the US. It is the first transaction in which a Chinese enterprise acquired a UK-listed US company, with a total of US$<span class="num">87</span> million, equivalent to approximately RMB <span class="num">580</span> million.</p>
+
+        <div class="news-figures">
+          <div class="news-figure"><div class="num">US$87M</div><div class="label">Deal value, approx. RMB 580 million</div></div>
+          <div class="news-figure"><div class="num">First</div><div class="label">Chinese acquisition and take-private of a UK-listed US company</div></div>
+          <div class="news-figure"><div class="num">USD</div><div class="label">First London AIM take-private offered in USD rather than GBP</div></div>
+        </div>
+
+        <p>Headquartered in Shanghai, Transnovo is a pharmaceutical technology company specializing in the manufacture and sale of transplant therapeutics, diagnostics and medical devices. LSI, listed on the London Stock Exchange's Alternative Investment Market (AIM) in <span class="num">2007</span>, develops advanced equipment and services for the transplant process, supporting the transplantation of organs, tissues and cells around the world. The acquisition enables Transnovo to further expand its overseas market and strengthen its competence in transplant therapeutics, diagnostics and medical devices. As the Chinese organ transplant market is growing significantly, Transnovo reportedly plans to seek future capital operation in China.</p>
+
+        <p>This is the first time that a London AIM-listed company has been offered in USD rather than GBP, a direct consequence of the Brexit vote, which led to significant fluctuations of the GBP against other world currencies. In this transaction, Transnovo introduced an investment consortium composed of Sunshine Insurance Group, and completed the acquisition by establishing a special purpose vehicle and building an innovative two-tier structure in the Shanghai Pilot Free Trade Zone. The structure ensures Transnovo's stable control, laying a foundation for its capital operation in China in the future.</p>
+
+        <p>A KWM cross-border team acted as legal counsel for the borrower/acquiring firm and lead counsel in the transaction, providing the client with a complete chain of domestic and overseas legal services. KWM advised on a full range of legal issues, including the preliminary transaction scheme, legal argumentation and structural design for the introduction of investors, domestic financing transactions, PRC legal issues involved in the overseas acquisition, the privatization of the UK-listed company, and the approval procedures for the private placement by the NEEQ-listed company. The project was led by partners Gong Mulong and Jeff Zhang of the China office and William Holder of the London office. Partner Gao Yimin also provided strong support.</p>
+
+        <div class="news-source">
+          Republished from the WeChat account "KWM Research" of King &amp; Wood Mallesons, originally published on December <span class="num">12</span>, <span class="num">2016</span>.<br/>
+          <a href="https://mp.weixin.qq.com/s/cLV3dpKtxX5KD37ypQXN_w" target="_blank" rel="noopener noreferrer">Read the original article</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="健耕医药" class="logo" />
+        <p>成立于 <span class="num">2004</span> 年，注册资本 <span class="num">7118.7</span> 万元人民币，全球员工人数 <span class="num">200+</span> 人，其中研发人员 <span class="num">26</span> 名。公司专注移植领域，围绕移植全程，是面向全球市场的医疗产品与专业服务提供者。</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>关注我们</h4>
+        <div class="footer-qrcodes">
+          <div class="footer-qr">
+            <img src="images/qcode.png" alt="官网二维码" />
+            <span>官网二维码</span>
+          </div>
+          <div class="footer-qr">
+            <img src="images/wechat-2.png" alt="微信公众号" />
+            <span>微信公众号</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4 data-i18n="nav-contact">联系我们</h4>
+        <ul class="footer-contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            <span class="num">021-61763507</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2H2l10 10 10-10z"/><path d="M12 12v10"/></svg>
+            <span class="num">021-52370879</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>上海市闵行区浦江镇陈行公路<span class="num">2388</span>号 科技广场<span class="num">2</span>号楼<span class="num">1101</span>室</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navigation scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+
+<script src="js/lang-switch.js"></script>
+
+</body>
+</html>

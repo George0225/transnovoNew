@@ -23,6 +23,7 @@
       'nav-training-videos': '培训视频',
       'nav-investment': '招商服务',
       'nav-patients': '关爱患者',
+      'nav-news': '新闻动态',
       'nav-talent': '人才中心',
       'nav-contact': '联系我们',
       'switch-lang': 'EN',
@@ -140,6 +141,7 @@
       'nav-training-videos': 'Training Videos',
       'nav-investment': 'Investment Services',
       'nav-patients': 'Patient Care',
+      'nav-news': 'News',
       'nav-talent': 'Careers',
       'nav-contact': 'Contact Us',
       'switch-lang': '中文',
@@ -265,6 +267,7 @@
     'training-videos.html': 'training-videos-en.html',
     'investment.html': 'investment-en.html',
     'patients.html': 'patients-en.html',
+    'news.html': 'news-en.html',
     'talent.html': 'talent-en.html',
     'apply.html': 'apply-en.html'
   };

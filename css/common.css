@@ -636,6 +636,15 @@ body {
   }
 }
 
+/* 8 个导航项在窄桌面下收紧间距；用 #nav 提高优先级以覆盖各页内联样式 */
+@media (min-width: 993px) and (max-width: 1200px) {
+  #nav .nav-inner { padding: 0 20px; }
+  #nav .nav-links { gap: 0; }
+  #nav .nav-links > li > a { padding: 10px 10px; }
+  #nav .nav-btn, #nav .lang-switch-btn { flex-shrink: 0; }
+  #nav .lang-switch-btn { margin-right: 8px; }
+}
+
 @media (max-width: 992px) {
   .nav-links, .nav-btn {
     display: none;
